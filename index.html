@@ -23,21 +23,42 @@
   input[type=range] { width:100%; }
   input[type=checkbox] { transform:scale(1.2); }
   .file-input { margin-bottom:15px; }
-  button { padding:8px 12px; border-radius:8px; border:none; background:#333; color:#fff; cursor:pointer; }
+  button { padding:8px 12px; border-radius:8px; border:none; background:#333; color:#fff; cursor:pointer;}
+
+  .left {
+      display: flex;
+      flex-direction: column;
+  }
+
+  .uploadcard {
+    background:#1a1a1a; padding:12px; border-radius:12px;
+    margin: 12px;
+  }
+
+  @media (min-aspect-ratio: 1/1) {
+  .left {
+      display: flex;
+      flex-direction: row;
+  }
+}
+
 </style>
 </head>
 <body>
 <div class="Header">
 <div class="left">
+<div class="uploadcard">
 <h1>Higurashi/Umineko Background Image Filter – Web Version</h1>
 <input type="file" id="singleFile" class="file-input" accept="image/*" />
-<div style="margin:8px 0"><button id="downloadBtn">Download Processed Image</button></div>
-<hr style="border-color:#333;margin:14px 0">
+<div style="margin:8px 0"><button id="downloadBtn">Download Processed Image</button></div>  
+</div>
+<div class="uploadcard">
 <h3>Bulk convert a folder</h3>
 <p>Select a folder of images. They will be processed with the current settings and packaged into one ZIP.</p>
 <input type="file" id="folderInput" class="file-input" accept="image/*" webkitdirectory multiple />
 <div><button id="bulkBtn">Convert Folder to ZIP</button></div>
 <p id="bulkStatus" role="status"></p>
+</div>
 </div>
 <div class="right">
 <p>If you like this tool, please consider supporting me on Ko-Fi!</p>
